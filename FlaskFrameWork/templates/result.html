@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <h1>
+         based on the marks you are {{ results }} 
+    </h1> -->
+
+    {% if results >= 50 %}
+    <h1>Congratulations! You have passed the exam with {{ results }} marks.</h1>
+    {% else %}
+    <h1>Sorry! You have failed the exam with {{ results }} marks.</h1>
+
+    {% endif %}
+  </body>
+</html>
