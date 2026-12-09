@@ -59,7 +59,7 @@ def success(score):
     else:
         res = "FAILED"
     
-    return render_template('result.html' , results = res)
+    return render_template('result.html' , results = score)
 
 
 @app.route("/successres/<int:score>")
@@ -95,6 +95,7 @@ def submit():
         total_score = (science + maths + c + datascience) / 4
     else:
         return render_template('getResult.html')
+
     return redirect(url_for('successres' , score = total_score ))
 
 

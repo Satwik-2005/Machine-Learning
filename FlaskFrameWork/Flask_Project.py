@@ -16,10 +16,14 @@ items = [
 def home():
     return "Welcome to my simple TODO list app"
 
+
+
 # Getting or Retrieving the information of the TODO list
 @ app.route('/items' , methods = ['GET'])
 def get_items():
     return jsonify(items)
+
+
 
 # get : Retrieve a specific item with the help of ID
 @app.route('/items/<int:item_id>' , methods = ['GET'])
@@ -29,6 +33,8 @@ def get_item(item_id):
         return jsonify({'Error' : 'Item not found'})
     
     return jsonify(item)
+
+
 
 # POST : create a new item in TODO List
 @app.route('/items' , methods = ['POST'])
@@ -46,6 +52,7 @@ def create_item():
     return jsonify(new_item)
 
 
+
 # PUT : update an existing item in the TODO list
 @app.route('/items/<int:item_id>' , methods = ['PUT'])
 def update_item(item_id):
@@ -57,12 +64,15 @@ def update_item(item_id):
     item["description"] = request.json.get("description" , item["description"])
     return jsonify(item)
 
+
+
 # DELETE : delete an item from the TODO list
 @app.route('/items/<int:item_id>' , methods = ['DELETE'])
 def delete_item(item_id):
     global items
     items = [item for item in items if item["Id"] != item_id]
     return jsonify({"Result" : "Item deleted successfully"})
+
 
 
 if(__name__ == '__main__'):
